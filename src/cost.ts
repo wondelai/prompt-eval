@@ -88,6 +88,14 @@ export const MODEL_RATES: ReadonlyArray<ModelRate> = [
     outputPerMtok: 15,
   },
   {
+    model: 'Gemini Decision 2',
+    provider: 'Google',
+    tier: 'router',
+    inputPerMtok: 0.1,
+    cachedInputPerMtok: 0.1,
+    outputPerMtok: 0,
+  },
+  {
     model: 'Jev Router (TypeSafe)',
     provider: 'Wondel / Local',
     tier: 'router',
@@ -165,8 +173,9 @@ export function analyzeCost(
   for (const call of workspace.sdkCalls) {
     const asset = workspace.assets.find((a) => a.filePath === call.filePath);
     const effectivePromptTokens = Math.max(call.estimatedPromptTokens, asset?.estimatedTokens ?? 0);
+    const isDecisionRouter = call.sdk === 'jev' || call.sdk === 'gemini-decision';
 
-    if (!call.hasCaching && (effectivePromptTokens >= 512 || call.sdk !== 'jev')) {
+    if (!call.hasCaching && (effectivePromptTokens >= 512 || !isDecisionRouter)) {
       findings.push({
         id: 'PE-COST-CACHE',
         severity: effectivePromptTokens >= 1024 ? 'critical' : 'warning',
@@ -217,16 +226,16 @@ export function analyzeCost(
           ? `Model frontier (${call.model ?? 'frontier'}) użyty do klasyfikacji/routingu lub z pełnym reasoningiem`
           : `Frontier model (${call.model ?? 'frontier'}) used on classification/routing or always-on reasoning`,
         detail: isPl
-          ? 'Wywołanie płaci stawkę frontier za zadanie rutowania/ekstrakcji, które wykonają tańsze modele lub router Jev.'
-          : 'This call pays frontier rates on a routine classification/extraction step that executor tiers or a Jev router handle at 10x-90x lower cost.',
+          ? 'Wywołanie płaci stawkę frontier za rutynową klasyfikację/routing, którą jednoprzebiegowe modele decyzyjne (Gemini Decision 2 lub Jev) albo modele executor wykonają 10–100x taniej.'
+          : 'This call pays frontier rates on a routine classification/extraction step that single-pass decision models (Gemini Decision 2 or Jev) or executor tiers handle at 10x-100x lower cost.',
         fix: isPl
-          ? 'Wdróż podział Plan→Execute: użyj TypeSafe Jev ($0.042/Mtok) do klasyfikacji/routingu albo Gemini 4 Hydrogen/Neon / GPT-6.1-mini jako domyślnego wykonawcy.'
-          : 'Adopt Plan->Execute routing: route classification/triage via Jev ($0.042/Mtok) or default to Gemini 4 Hydrogen/Neon / GPT-6.1-mini, escalating to frontier only on low confidence.',
+          ? 'Wdróż podział Plan→Execute: skieruj klasyfikację/triage/rubryki do Gemini Decision 2 ($0.10/Mtok wejścia, $0 wyjścia) albo TypeSafe Jev ($0.042/Mtok), lub użyj Gemini 4 Hydrogen/Neon / GPT-6.1-mini z eskalacją przy niskiej pewności.'
+          : 'Adopt Plan->Execute routing: route classification/triage/rubrics via Gemini Decision 2 ($0.10/Mtok in, $0 out) or TypeSafe Jev ($0.042/Mtok), or default to Gemini 4 Hydrogen/Neon / GPT-6.1-mini, escalating to frontier only on low confidence.',
         estimatedSavingsPct: 82,
       });
     }
 
-    if (!call.hasMaxTokens && call.sdk !== 'jev') {
+    if (!call.hasMaxTokens && !isDecisionRouter) {
       findings.push({
         id: 'PE-COST-MAXTOK',
         severity: 'info',

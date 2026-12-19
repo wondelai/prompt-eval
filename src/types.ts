@@ -16,6 +16,7 @@ export type SdkKind =
   | 'anthropic'
   | 'openai'
   | 'gemini'
+  | 'gemini-decision'
   | 'vercel-ai'
   | 'openrouter'
   | 'jev'

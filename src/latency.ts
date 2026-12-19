@@ -42,7 +42,7 @@ export function analyzeLatency(
       });
     }
 
-    if (call.isUserFacingRoute && !call.streaming && call.sdk !== 'jev') {
+    if (call.isUserFacingRoute && !call.streaming && call.sdk !== 'jev' && call.sdk !== 'gemini-decision') {
       streamPenaltyMs = Math.max(streamPenaltyMs, 1450);
       findings.push({
         id: 'PE-LAT-STREAM',
