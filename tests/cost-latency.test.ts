@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { analyzeCost } from '../src/cost.js';
 import { analyzeLatency } from '../src/latency.js';
 import { createSyntheticWorkspace } from '../src/scanner.js';

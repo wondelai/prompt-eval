@@ -1,12 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 const scriptPath = resolve(import.meta.dirname, '../scripts/auto-version.mjs');
 
 function compute(current: string, messages: Array<string>): string {
   return execFileSync(
-    process.execPath,
+    // Node, not process.execPath (Bun under `bun test`): these scripts ship and run on Node.
+    'node',
     [scriptPath, '--compute', current, '--messages', JSON.stringify(messages)],
     { encoding: 'utf8' },
   ).trim();
