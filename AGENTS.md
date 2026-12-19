@@ -12,11 +12,11 @@ For repository coding-agent harness audits (6 Factory Stations, `AGENTS.md`/`CLA
 ## Verification Commands
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
-npm test
-npm run verify
+bun run lint
+bun run typecheck
+bun run build
+bun run test
+bun run verify
 ```
 
 ## Boundaries
