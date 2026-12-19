@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'bun:test';
 import { buildEvalSuite } from '../src/build-eval.js';
 import { runHillclimb } from '../src/hillclimb.js';
 import { scanPromptWorkspace } from '../src/scanner.js';
@@ -43,7 +43,8 @@ describe('buildEvalSuite + runHillclimb end-to-end', () => {
 
     // Execute generated run-eval.mjs directly
     const rawEval = execFileSync(
-      process.execPath,
+        // Node, not process.execPath (Bun under `bun test`): the generated script ships and runs on Node.
+      'node',
       [join(root, 'evals/run-eval.mjs'), '--provider', 'mock', '--json'],
       { encoding: 'utf8' },
     );

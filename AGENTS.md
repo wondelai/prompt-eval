@@ -12,11 +12,11 @@ For repository coding-agent harness audits (6 Factory Stations, `AGENTS.md`/`CLA
 ## Verification Commands
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
-npm test
-npm run verify
+bun lint           # Bun's linter + @cloudflare/oxlint-config, type-aware (oxlint.config.ts); `bun run lint:fix` applies safe fixes
+bun run typecheck
+bun run build
+bun run test       # bun test --parallel --timeout=20000 over tests/*.test.ts (Vitest-style files on Bun's runner)
+bun run verify
 ```
 
 ## Boundaries
@@ -24,4 +24,5 @@ npm run verify
 - Zero runtime dependencies in `package.json`: keep `dist/cli.js` fast and self-contained for Node >= 20.
 - `audit --diff` is strictly read-only on user source files.
 - `hillclimb` must never accept a candidate whose held-out `testScore` regresses below baseline.
+- Tests that run the shipped scripts spawn `node`, not `process.execPath` (Bun under `bun test`): the package runs on Node >= 20.
 - Lint extends `@cloudflare/oxlint-config` with zero suppressed files.

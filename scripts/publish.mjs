@@ -55,7 +55,7 @@ for (const name of NAMES) {
     for (const entry of pkg.files) {
       cpSync(join(root, entry), join(stage, entry), { recursive: true });
     }
-    const { scripts: _scripts, devDependencies: _dev, ...manifest } = pkg;
+    const { scripts: _scripts, devDependencies: _dev, packageManager: _pm, ...manifest } = pkg;
     writeFileSync(join(stage, 'package.json'), `${JSON.stringify({ ...manifest, name }, null, 2)}\n`);
     execFileSync('npm', ['publish', '--access', 'public', ...(mode === 'dry-run' ? ['--dry-run'] : [])], {
       cwd: stage,
