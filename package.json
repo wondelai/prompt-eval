@@ -1,0 +1,75 @@
+{
+  "name": "@wondelai/prompt-eval",
+  "version": "0.1.0",
+  "description": "Cross-model LLM prompt auditing, API cost & latency optimization, 70/30 eval scaffolding, and single-variable hillclimbing (Claude, GPT, Gemini, Grok, OpenRouter, agy/claude/codex).",
+  "license": "MIT",
+  "author": "Michal Jaskolski <michal@wondel.ai>",
+  "homepage": "https://developertoolkit.ai/en/prompt-eval/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wondelai/prompt-eval.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wondelai/prompt-eval/issues"
+  },
+  "keywords": [
+    "prompt-eval",
+    "prompt-audit",
+    "llm-evals",
+    "prompt-engineering",
+    "hillclimb",
+    "cost-optimize",
+    "latency-optimize",
+    "anthropic",
+    "claude",
+    "openai",
+    "gemini",
+    "grok",
+    "openrouter",
+    "vercel-ai-sdk",
+    "antigravity",
+    "agy",
+    "codex",
+    "developer-toolkit"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "prompt-eval": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tests",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run lint && npm run typecheck && npm run build && npm test",
+    "release:dry-run": "npm run verify && node scripts/publish.mjs --dry-run",
+    "release:publish": "npm run verify && node scripts/publish.mjs && node scripts/publish.mjs --check"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.2",
+    "oxlint": "^1.95.0",
+    "tsrs": "^7.1.0-beta.tsrs5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
