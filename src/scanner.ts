@@ -37,6 +37,7 @@ const SDK_PATTERNS: ReadonlyArray<SdkPattern> = [
   { sdk: 'openai', method: 'chat.completions.create', regex: /\bchat\.completions\.create\s*\(/g },
   { sdk: 'gemini', method: 'generateContentStream', regex: /\bgenerateContentStream\s*\(/g },
   { sdk: 'gemini', method: 'generateContent', regex: /\bgenerateContent\s*\(/g },
+  { sdk: 'gemini-decision', method: 'decisions.create', regex: /\bdecisions\.create\s*\(/g },
   { sdk: 'vercel-ai', method: 'streamText', regex: /\bstreamText\s*\(/g },
   { sdk: 'vercel-ai', method: 'streamObject', regex: /\bstreamObject\s*\(/g },
   { sdk: 'vercel-ai', method: 'generateObject', regex: /\bgenerateObject\s*\(/g },
@@ -155,7 +156,8 @@ function extractSdkCalls(filePath: string, content: string): Array<SdkCallSite> 
         /\b(?:cache_control|prompt_cache_key|cachedContents|cacheControl|ephemeral)\b/.test(windowText)
         || /\b(?:cache_control|prompt_cache_key|cachedContents)\b/.test(before);
       const hasStructuredOutput =
-        pattern.method === 'generateObject'
+        pattern.sdk === 'gemini-decision'
+        || pattern.method === 'generateObject'
         || pattern.method === 'streamObject'
         || /\b(?:json_schema|response_format|responseSchema|responseMimeType|Output\.object|structured_outputs|zodResponseFormat)\b/.test(
           windowText,

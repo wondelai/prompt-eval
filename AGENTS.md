@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript CLI for application LLM prompt engineering:
 - `audit [--diff]` — security, structured output, prefix-cache, CoT, slop, and contradiction checks with read-only unified diffs
-- `cost` — prefix caching, Batch API (-50%), reasoning effort, and frontier→executor/Jev routing projections
+- `cost` — prefix caching, Batch API (-50%), reasoning effort, and frontier→executor/Gemini Decision 2/Jev routing projections
 - `latency` — sequential `for..await` waterfall, streaming TTFT, and oversized prefix diagnostics
 - `build-eval [--write]` — scaffolds executable 70/30 `train`/`test` `cases.jsonl` + multi-provider `run-eval.mjs` (Anthropic, OpenAI, Gemini, OpenRouter, or keyless `agy`/`claude`/`codex`)
 - `hillclimb` — single-variable keep/revert loop with held-out `test` anti-overfitting gate & accuracy/cost/p95-latency ledger
