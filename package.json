@@ -1,6 +1,6 @@
 {
   "name": "@wondelai/prompt-eval",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cross-model LLM prompt auditing, API cost & latency optimization, 70/30 eval scaffolding, and single-variable hillclimbing (Claude, GPT, Gemini, Grok, OpenRouter, agy/claude/codex).",
   "license": "MIT",
   "author": "Michal Jaskolski <michal@wondel.ai>",
